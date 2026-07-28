@@ -1,0 +1,48 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/bank
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate.hibernate.format_sql: false
+      hibernate.hibernate.generate_statistics: false
+      hibernate.hibernate.jdbc.batch_size: 20
+      hibernate:
+        order_updates: true
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/migration/changelog/db.changelog-master.yml
+
+  security:
+    secret-access-key: ${ACCESS_SECURITY_KEY}
+    secret-refresh-key: ${REFRESH_SECURITY_KEY}
+    access-key-expiration: 600000
+    refresh-key-expiration: 604800000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  metrics:
+    tags:
+      application: ${spring.application.name:Bank_REST-app}
+
+logging:
+  level:
+    org:
+      hibernate:
+        stat: DEBUG
+        orm:
+          results:
+            loading: DEBUG
+
+crypto:
+  secret-key: ${CRYPTO_KEY}
+
+kind: Application
