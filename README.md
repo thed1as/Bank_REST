@@ -37,15 +37,26 @@ Production-ready RESTful API сервис для банковских опера
 
 ## Основные API Endpoints
 
-### Authentication (`/api/v1/auth`)
+### Authentication (`/auth`)
 * `POST /register` — Регистрация нового пользователя
 * `POST /login` — Аутентификация и получение JWT
 
-### Cards (`/api/v1/cards`)
+### Admin Cards (`/api/v1/admin/cards`)
 * `POST /` — Выпуск новой карты
+* `GET /` — Список всех карт
 * `GET /{id}` — Получение информации о карте по UUID (только для владельца или ADMIN)
-* `GET /my` — Список всех карт текущего пользователя
+* `PATCH /{id}/block` — Блокировка карты по ID
+* `PATCH /{id}/activate` — Активация заблокированной карты по ID
 * `DELETE /{id}` — Закрытие карты (баланс должен быть ровно 0)
+
+### Admin User (`/api/v1/admin/users`)
+* `GET /` - Список всех пользователей
+* `GET /{id}` - Получение пользователя по ID
+
+### User Cards (`/api/v1/user/cards`)
+* `GET /` - Получение своих карт
+* `GET /{id}` - Получение карты по ID
+* `POST /{id}/block` - Блокировка карты по ID
 
 ### Transfers (`/api/v1/transfers`)
 * `POST /` — Перевод средств между картами
