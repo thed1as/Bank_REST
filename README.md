@@ -6,34 +6,12 @@ Production-ready RESTful API сервис для банковских опера
 
 ## Технологический стек
 
-* **Language/Framework:** Java 17, Spring Boot 3
+* **Language/Framework:** Java 21, Spring Boot 3
 * **Security:** Spring Security, JWT (JSON Web Tokens)
 * **Database & ORM:** PostgreSQL, Spring Data JPA / Hibernate
 * **Migrations:** Liquibase
 * **Cryptography:** AES-128/CBC/PKCS5Padding with dynamic IV (`SecureRandom`)
 * **DevOps & Tools:** Docker, Docker Compose, Maven
-
----
-
-## Реализованная безопасность и архитектура
-
-1. **Защита от финансового фрода:**
-    * Строгая валидация сумм переводов (`@Positive`) на уровне DTO и сервисного слоя.
-    * Атомарность транзакций с использованием пессимистических блокировок (`PESSIMISTIC_WRITE`) для предотвращения race condition и потерянных обновлений при конкурентных переводах.
-
-2. **Криптография данных:**
-    * Номера карт хранятся в БД в зашифрованном виде (AES/CBC).
-    * На каждую операцию генерации/сохранения создаётся новый случайный 16-байтовый IV (`SecureRandom`), исключающий уязвимости к частотному криптоанализу.
-
-3. **Авторизация и IDOR:**
-    * Полноценная ролевая модель (`ROLE_USER`, `ROLE_ADMIN`).
-    * Проверка ownership (принадлежности сущности) на уровне бизнес-логики: пользователь может запрашивать данные только своих карт.
-
-4. **Целостность данных:**
-    * Ограничения на стороне СУБД (Liquibase `UNIQUE constraints`).
-    * Контроль баланса при закрытии карты (запрет на удаление карт с балансом, отличным от нуля).
-
----
 
 ## Основные API Endpoints
 
@@ -75,16 +53,14 @@ Production-ready RESTful API сервис для банковских опера
 git clone [https://github.com/your-username/bank-rest-api.git](https://github.com/your-username/bank-rest-api.git)
 cd bank-rest-api
 
-# 2. Создать .env папку и заполнить:
-DB_HOST=example
-DB_USERNAME=example_admin
-DB_PASSWORD=examplePass
+# 2. Создать файл .env в корне проекта и заполнить:
+DB_HOST=bank-db
+DB_USERNAME=bank-admin
+DB_PASSWORD=secretPassword123
 
-ACCESS_SECURITY_KEY=...
-REFRESH_SECURITY_KEY=...
-
+ACCESS_SECURITY_KEY=ТвойДлинныйСекретныйКлючДляAccessТокена
+REFRESH_SECURITY_KEY=ТвойДлинныйСекретныйКлючДляRefreshТокена
 CRYPTO_KEY=12345678901234567890123456789012
-INIT_VECTOR=1234567890123456
 
 # 3. Собрать и запустить контейнеры (App + PostgreSQL)
 docker-compose up --build -d
